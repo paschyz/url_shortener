@@ -1,16 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { cloudflare } from "@cloudflare/vite-plugin";
 
-const flask = "http://localhost:5001";
-
+// The Cloudflare plugin runs worker/index.js (API + redirects) and a local D1
+// database inside the Vite dev server, so no proxy is needed.
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    proxy: {
-      // API calls go to Flask
-      "/api": flask,
-      // Short links like /1234 are redirected by Flask
-      "^/\\d+$": flask,
-    },
-  },
+  plugins: [react(), cloudflare()],
 });

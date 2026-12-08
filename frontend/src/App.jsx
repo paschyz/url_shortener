@@ -1,5 +1,16 @@
 import { useEffect, useState } from "react";
 
+// Anonymous id identifying this browser: the API only returns the links it created.
+function getVisitorId() {
+  const key = "shorty.visitor";
+  let id = localStorage.getItem(key);
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem(key, id);
+  }
+  return id;
+}
+
 function CopyButton({ text }) {
   const [copied, setCopied] = useState(false);
 
@@ -24,8 +35,8 @@ export default function App() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    fetch("/api/links")
-      .then((r) => r.json())
+    fetch("/api/links", { headers: { "X-Visitor-Id": getVisitorId() } })
+      .then((r) => (r.ok ? r.json() : []))
       .then(setLinks)
       .catch(() => {});
   }, []);
@@ -37,7 +48,7 @@ export default function App() {
     try {
       const res = await fetch("/api/shorten", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Visitor-Id": getVisitorId() },
         body: JSON.stringify({ url }),
       });
       const data = await res.json();

@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shorty",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // Existing files (/, /assets/*) are served as static assets; every other
+  // request (/api/*, /<code>) reaches the Worker. Do not switch to
+  // "single-page-application": navigations to /<code> would get index.html
+  // instead of the redirect.
+  "assets": {
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shorty",
+      // Replace with the id printed by `npx wrangler d1 create shorty`.
+      "database_id": "bce33a9c-cd7b-4b00-8009-7a58f7e6f12d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
