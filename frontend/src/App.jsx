@@ -66,7 +66,7 @@ export default function App() {
   return (
     <main className="container">
       <header className="hero">
-        <span className="logo">🔗</span>
+        <span className="logo">✂️</span>
         <h1>Shorty</h1>
         <p className="subtitle">Des liens courts, simplement.</p>
       </header>
